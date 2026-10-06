@@ -27,18 +27,19 @@ let state = loadState();
 let toastTimer;
 const ARCHIVE_KEY = `${STORAGE_KEY}-archives`;
 let archives = loadArchives();
-let activeName = Object.hasOwn(archives, state.name) ? state.name : "";
+let activeName = Object.prototype.hasOwnProperty.call(archives, state.name) ? state.name : "";
 
 function loadArchives() {
   try {
     const saved = JSON.parse(localStorage.getItem(ARCHIVE_KEY) || "{}");
     return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
-  } catch { return {}; }
+  } catch (error) { return {}; }
 }
 
 function renderArchives() {
   const select = document.getElementById("archiveSelect");
-  select.replaceChildren(new Option("请选择档案", ""));
+  while (select.firstChild) select.removeChild(select.firstChild);
+  select.appendChild(new Option("请选择档案", ""));
   Object.keys(archives).forEach((name) => select.add(new Option(name, name)));
   select.value = activeName;
 }
@@ -53,7 +54,7 @@ function storeArchive() {
     activeName = name;
     renderArchives();
     return true;
-  } catch {
+  } catch (error) {
     showToast("存档失败：浏览器存储空间不足，请尝试使用较小的照片");
     return false;
   }
@@ -232,14 +233,14 @@ document.getElementById("closeEditor").addEventListener("click", () => setEditor
 
 document.getElementById("saveArchive").addEventListener("click", () => {
   const name = state.name.trim();
-  if (Object.hasOwn(archives, name) && activeName !== name &&
+  if (Object.prototype.hasOwnProperty.call(archives, name) && activeName !== name &&
       !window.confirm(`已有“${name}”的档案，确定覆盖吗？`)) return;
   if (storeArchive()) showToast("档案已保存");
 });
 
 document.getElementById("archiveSelect").addEventListener("change", (event) => {
   const name = event.target.value;
-  if (!Object.hasOwn(archives, name)) return;
+  if (!Object.prototype.hasOwnProperty.call(archives, name)) return;
   if (state.name.trim() && !storeArchive()) { renderArchives(); return; }
   activeName = name;
   state = { ...defaultState, ...archives[name] };
