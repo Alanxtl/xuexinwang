@@ -84,8 +84,8 @@
       #toast { bottom:20vh; white-space:nowrap }
       #overview, #home:target ~ #portal, #overview:target ~ #portal, #detail:target ~ #portal { display:none }
       #home:target ~ #overview, #overview:target { display:block }
-      #portal { max-width:690px; background:#fafafa; color:#333; font-size:10vw;
-        padding-bottom:2.15em; -webkit-text-size-adjust:100% }
+      #portal { max-width:690px; background:#eee; color:#333; font-size:10vw;
+        padding-bottom:0; -webkit-text-size-adjust:100% }
       @media(min-width:690px){ #portal { font-size:69px } }
       #portal button, #portal a { display:flex; flex-direction:column; align-items:center; cursor:pointer;
         border:0; padding:0; color:inherit; background:none; text-decoration:none; font:inherit }
@@ -109,7 +109,26 @@
       #portal .foreign svg { width:1.52em; background:white; border-radius:.27em; margin-bottom:.1em }
       #portal nav { position:fixed; bottom:0; left:0; right:0; max-width:690px; margin:auto; display:flex; background:white; border-top:1px solid #eee; color:#666; padding-bottom:env(safe-area-inset-bottom,0px) }
       #portal nav > * { width:33.333%; height:1.53em; justify-content:center }
-      #portal nav a { color:#11b9c4 }
+      #portal nav a:first-child, #portal #mine:target ~ nav a:last-child { color:#11b9c4 }
+      #portal #mine:target ~ nav a:first-child { color:#666 }
+      #mine:target ~ nav a:last-child g { fill:currentColor }
+      #mine:target ~ nav a:first-child path { fill:none }
+      .portal-content { background:#fafafa; min-height:100vh; padding-bottom:2.15em }
+      #mine, #mine:target + .portal-content { display:none }
+      #mine:target { display:block; padding-bottom:2.15em; min-height:100vh; background:#eee }
+      #portal #mine header { height:1.32em }
+      .account-info { display:flex; align-items:center; height:2.16em; background:white; padding:0 .435em; margin-bottom:.28em; color:#666 }
+      #portal .account-info svg { width:1.5em; margin-right:.3em; flex:none }
+      .account-copy { min-width:0; line-height:1.35 }
+      .account-copy div { display:flex; align-items:center }
+      .account-copy div span { font-size:.53em; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+      .account-copy small { flex:none; font-size:.32em; color:#14b9c4; background:#f1fbfb; padding:.18em .5em; margin-left:.35em }
+      .account-copy > span { display:block; font-size:.39em; margin-top:.32em }
+      #portal #mine button { width:100%; height:1.37em; flex-direction:row; padding:0 .44em; background:white; border-bottom:1px solid #ddd }
+      #mine button span { font-size:.405em }
+      #portal #mine button svg { width:.65em; margin-right:.28em }
+      .account-row:after { content:""; width:.2em; height:.2em; border:solid #666; border-width:.032em .032em 0 0; transform:rotate(45deg); margin-left:auto; margin-right:.17em }
+      #portal #mine .account-exit { margin-top:.27em; height:1.2em; justify-content:center; color:#111; border:none }
       #portal nav svg { width:.62em; margin-bottom:.08em }
       #portal nav span { font-size:.32em }
       body.portal-start:after { bottom:16vw; bottom:calc(min(16vw,110px) + env(safe-area-inset-bottom,0px)) }
@@ -270,6 +289,10 @@
               <input class="form-control" data-input="name" type="text" autocomplete="name" />
             </label>
             <label>
+              手机号（仅供本地演示）
+              <input class="form-control" data-input="phone" type="tel" placeholder="11 位手机号" autocomplete="off" />
+            </label>
+            <label>
               性别
               <select class="form-control" data-input="gender">
                 <option value="男">男</option>
@@ -417,7 +440,7 @@
           <a href="#overview"><svg aria-hidden="true" viewBox="0 0 48 48" fill="currentColor"><path d="M0 10L24 2l24 8-24 10ZM9 18l15 6 15-6v16l-15 6-15-6ZM44 11h2v13h-2Z"/></svg><span>学籍学历学位</span></a>
           <button><svg aria-hidden="true" viewBox="0 0 48 48" fill="currentColor"><rect x="5" y="7" width="38" height="39" rx="4"/><circle cx="24" cy="7" r="6"/><circle cx="24" cy="7" r="2" fill="white"/><path d="M12 25l9 8 15-16" fill="none" stroke="white" stroke-width="4"/></svg><span>个人测评</span></button>
           <button><svg aria-hidden="true" viewBox="0 0 48 48" fill="currentColor"><path fill-rule="evenodd" d="M2 11h9V4h26v7h9v33H2Zm13 0h18V8H15ZM8 18v4h12a4 4 0 0 0 8 0h12v-4Z"/></svg><span>求职招聘</span></button>
-          <button><svg aria-hidden="true" viewBox="0 0 48 48" fill="currentColor"><circle cx="24" cy="13" r="11"/><path d="M5 47V32q19-12 38 0v15Z"/></svg><span>我的</span></button>
+          <a href="#mine"><svg aria-hidden="true" viewBox="0 0 48 48" fill="currentColor"><circle cx="24" cy="13" r="11"/><path d="M5 47V32q19-12 38 0v15Z"/></svg><span>我的</span></a>
         </nav>
       </section>
       <div class="education"><button class="arrow" aria-label="返回"></button><span>高等教育信息</span></div>
@@ -445,6 +468,21 @@
       </div>
     </main>
     <main class="device-shell" id="portal">
+      <section id="mine" aria-label="我的">
+        <header><span>我的</span></header>
+        <div class="account-info">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#effafa"/><g fill="#96bec2"><circle cx="50" cy="38" r="18"/><path d="M14 84C18 61 82 61 86 84A50 50 0 0 1 14 84"/></g></svg>
+          <div class="account-copy">
+            <div><span data-display="name"></span><small>已实人认证（模拟）</small></div>
+            <span data-display="phone">手机号未设置</span>
+          </div>
+        </div>
+        <button class="account-row"><svg aria-hidden="true" viewBox="0 0 46 46"><circle cx="23" cy="23" r="22" fill="#268ff4"/><text x="23" y="34" text-anchor="middle" fill="white" font-size="32">!</text></svg><span>关于</span></button>
+        <button class="account-row"><svg aria-hidden="true" viewBox="0 0 46 46"><circle cx="23" cy="23" r="22" fill="#53bf99"/><text x="23" y="34" text-anchor="middle" fill="white" font-size="32">?</text></svg><span>帮助中心</span></button>
+        <button class="account-row"><svg aria-hidden="true" viewBox="0 0 46 46"><circle cx="23" cy="23" r="22" fill="#fa7b27"/><path d="M23 5v18M16 8a16 16 0 1 0 14 0" stroke="white" stroke-width="3" fill="none"/></svg><span>注销账号</span></button>
+        <button class="account-exit"><span>退出登录</span></button>
+      </section>
+      <div class="portal-content">
       <svg width="0" height="0" aria-hidden="true"><defs>
         <linearGradient id="mint"><stop stop-color="#c4fff4"/><stop offset=".34" stop-color="#36cbb3"/><stop offset="1" stop-color="#36cbb3"/></linearGradient>
         <linearGradient id="aqua"><stop stop-color="#24c6ed"/><stop offset="1" stop-color="#6cdafa"/></linearGradient>
@@ -482,10 +520,11 @@
           <button><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#41cbb3"/><path fill="white" d="M35 32h29v35H35Z"/><path d="M39 38h20M39 42h10M39 64l23-7" stroke="#55b1ce" stroke-width="2"/><text x="36" y="58" font-style="italic" font-size="16" fill="#2199bd">100</text></svg><span>中学成绩单</span></button>
           <button><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#f5af45"/><path fill="white" d="M35 32h29v35H35Z"/><path d="M39 38h20M39 42h10M39 64l23-7" stroke="#55b1ce" stroke-width="2"/><text x="36" y="58" font-style="italic" font-size="16" fill="#2199bd">100</text></svg><span>会考成绩单</span></button>
       </div>
+      </div>
       <nav aria-label="主导航">
           <a href="#portal"><svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none"><path fill="currentColor" d="M11 45L50 9l39 36v44H62V61H38v28H11Z"/></g></svg><span>首页</span></a>
           <button><svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none"><path d="M20 10h60v80H20ZM31 59h38M31 74h38M42 45V25l16 20V25"/></g></svg><span>新闻</span></button>
-          <button><svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none"><circle cx="50" cy="30" r="20"/><path d="M10 88V72q40-20 80 0v16Z"/></g></svg><span>我的</span></button>
+          <a href="#mine"><svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none"><circle cx="50" cy="30" r="20"/><path d="M10 88V72q40-20 80 0v16Z"/></g></svg><span>我的</span></a>
       </nav>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -495,7 +534,7 @@
       };
       document.getElementById('overview').onclick = function(event) {
         var item = event.target.closest('button,a');
-        if (!item || item.hash === '#detail' || item.hash === '#home') return;
+        if (!item || item.hash === '#mine' || item.hash === '#detail' || item.hash === '#home') return;
         if (item.hash === '#overview' && item.closest('.archive-home')) {
           return;
         }
@@ -519,7 +558,7 @@
         var home = location.hash === '#home';
         var list = location.hash === '#overview';
         var detail = location.hash === '#detail';
-        document.title = detail ? '高等学籍' : list ? '高等教育信息' : home ? '学信档案' : '学信网';
+        document.title = detail ? '高等学籍' : list ? '高等教育信息' : home ? '学信档案' : location.hash === '#mine' ? '我的' : '学信网';
         document.body.classList.toggle('archive-start', home);
         document.body.classList.toggle('portal-start', !home && !list && !detail);
         if (!list && !detail) window.scrollTo(0, 0);
@@ -528,6 +567,6 @@
       window.addEventListener('hashchange', updateTitle);
       updateTitle();
     </script>
-    <script src="app.js"></script>
+    <script src="app.js?v=profile1"></script>
   </body>
 </html>
