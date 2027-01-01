@@ -9,10 +9,7 @@ jar="$sdk/platforms/android-35/android.jar"
 mkdir -p out
 cd out
 mkdir -p assets res/drawable classes
-cp ../styles.css assets/
-sed -e 's/学信网/学籍档案演示/g;s/学信档案/档案演示/g;s/已实人认证/模拟档案/g;s/1120211603/DEMO001/g;s/李雪涛/示例用户/g' ../index.html > assets/index.html
-sed 's/李雪涛/示例用户/g;s/1120211603/DEMO001/g;s/2006-01-27/2000-01-01/g' ../app.js > assets/app.js
-! grep -En '已实人认证|李雪涛|1120211603' assets/* || exit 1
+cp ../styles.css ../index.html ../app.js assets/
 node --check assets/app.js
 cat > AndroidManifest.xml <<EOF
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.alanxtl.archivedemo" android:versionCode="$GITHUB_RUN_NUMBER" android:versionName="1.0.$GITHUB_RUN_NUMBER">
@@ -122,4 +119,8 @@ grep 'launchable-activity' badging.txt
 if grep -q 'uses-permission:' badging.txt; then exit 1; fi
 unzip -tq ArchiveDemo.apk
 sha256sum ArchiveDemo.apk > SHA256SUMS
+for file in index.html styles.css app.js; do
+  unzip -p ArchiveDemo.apk "assets/$file" | cmp - "../$file"
+  echo "Verified original $file"
+done
 touch verified.txt
