@@ -14,7 +14,7 @@ node --check assets/app.js
 cat > AndroidManifest.xml <<EOF
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.alanxtl.archivedemo" android:versionCode="$GITHUB_RUN_NUMBER" android:versionName="1.0.$GITHUB_RUN_NUMBER">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
- <application android:label="学籍档案（演示版）" android:icon="@drawable/icon" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+ <application android:label="学信网站" android:icon="@drawable/icon" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
   <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>
@@ -47,13 +47,8 @@ public class MainActivity extends Activity {
         setContentView(root);
         LinearLayout content=new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
-        root.addView(content);
-        TextView warning=label("非官方演示 · 模拟数据 · 不具证明效力",14);
-        warning.setBackgroundColor(0xffffe4ad);
-        content.addView(warning,-1,-2);
-        page=new WebView(this);
-        content.addView(page,new LinearLayout.LayoutParams(-1,0,1));
-        WebSettings settings=page.getSettings();
+ 
+settings=page.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
@@ -82,7 +77,7 @@ public class MainActivity extends Activity {
         icon.setImageDrawable(getApplicationInfo().loadIcon(getPackageManager()));
         splash.addView(icon,dp(128),dp(128));
         splash.addView(label("学籍档案",25));
-        splash.addView(label("非官方演示版 · 仅供界面体验",15));
+        splash.addView(label("",15));
         root.addView(splash,-1,-1);
         splash.postDelayed(()->root.removeView(splash),1200);
     }
