@@ -298,3 +298,27 @@ bindInputs();
 bindPhotos();
 render();
 renderArchives();
+
+
+// Hash navigation also covers the WebView back button.
+(function () {
+  var loader = document.createElement('div');
+  loader.className = 'page-loader';
+  loader.hidden = true;
+  loader.setAttribute('role', 'status');
+  loader.setAttribute('aria-label', '加载中');
+  document.body.appendChild(loader);
+  var timer;
+  function page() {
+    return /^#(mine|home|overview|detail)$/.test(location.hash) ? location.hash : '#portal';
+  }
+  var current = page();
+  window.addEventListener('hashchange', function () {
+    var next = page();
+    if (next === current) return;
+    current = next;
+    clearTimeout(timer);
+    loader.hidden = false;
+    timer = setTimeout(function () { loader.hidden = true; }, 500);
+  });
+})();
