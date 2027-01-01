@@ -47,8 +47,10 @@ public class MainActivity extends Activity {
         setContentView(root);
         LinearLayout content=new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
- 
-settings=page.getSettings();
+        root.addView(content);
+        page=new WebView(this);
+        content.addView(page,new LinearLayout.LayoutParams(-1,0,1));
+        WebSettings settings=page.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
