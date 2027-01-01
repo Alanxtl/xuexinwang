@@ -21,13 +21,8 @@ cat > AndroidManifest.xml <<EOF
  </application>
 </manifest>
 EOF
-cat > res/drawable/icon.xml <<'EOF'
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
- <path android:fillColor="#153554" android:pathData="M19,2 H77 Q94,2 94,19 V77 Q94,94 77,94 H19 Q2,94 2,77 V19 Q2,2 19,2Z"/>
- <path android:fillColor="#47E1CC" android:pathData="M15,29 L48,14 L81,29 L48,44Z M26,39 L48,49 L70,39 V49 Q48,65 26,49Z"/>
- <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M18,63 H26 Q32,63 32,71 Q32,79 26,79 H18Z M22,66 V76 H25 Q28,76 28,71 Q28,66 25,66Z M35,63 H46 V66 H39 V69 H45 V72 H39 V76 H46 V79 H35Z M49,79 V63 H53 L57,70 L61,63 H65 V79 H61 V70 L57,76 L53,70 V79Z M68,69 Q68,62 75,62 Q82,62 82,69 V73 Q82,80 75,80 Q68,80 68,73Z M72,69 V73 Q72,77 75,77 Q78,77 78,73 V69 Q78,65 75,65 Q72,65 72,69Z"/>
-</vector>
-EOF
+rm -f res/drawable/icon.xml
+cp ../android-demo/logo.webp res/drawable/icon.webp
 cat > MainActivity.java <<'EOF'
 package io.github.alanxtl.archivedemo;
 import android.app.Activity;
@@ -82,10 +77,10 @@ public class MainActivity extends Activity {
         LinearLayout splash=new LinearLayout(this);
         splash.setOrientation(LinearLayout.VERTICAL);
         splash.setGravity(Gravity.CENTER);
-        splash.setBackgroundColor(0xffffffff);
+        splash.setBackgroundColor(0xfffafafa);
         ImageView icon=new ImageView(this);
         icon.setImageDrawable(getApplicationInfo().loadIcon(getPackageManager()));
-        splash.addView(icon,dp(88),dp(88));
+        splash.addView(icon,dp(128),dp(128));
         splash.addView(label("学籍档案",25));
         splash.addView(label("非官方演示版 · 仅供界面体验",15));
         root.addView(splash,-1,-1);
