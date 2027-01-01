@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#252525" />
-    <title>学信档案</title>
+    <title>学信网</title>
     <style>
       #overview { max-width:690px }
       #detail { display:none }
@@ -82,10 +82,42 @@
       .archive-tabs span { font-size:.32em }
       body.archive-start:after { bottom:calc(min(14vw,97px) + env(safe-area-inset-bottom,0px)) }
       #toast { bottom:20vh; white-space:nowrap }
+      #overview, #home:target ~ #portal, #overview:target ~ #portal, #detail:target ~ #portal { display:none }
+      #home:target ~ #overview, #overview:target { display:block }
+      #portal { max-width:690px; background:#fafafa; color:#333; font-size:10vw;
+        padding-bottom:2.15em; -webkit-text-size-adjust:100% }
+      @media(min-width:690px){ #portal { font-size:69px } }
+      #portal button, #portal a { display:flex; flex-direction:column; align-items:center; cursor:pointer;
+        border:0; padding:0; color:inherit; background:none; text-decoration:none; font:inherit }
+      #portal button:active, #portal a:active { opacity:.65 }
+      #portal header { display:flex; align-items:center; justify-content:center; height:1.24em; background:#fff; color:#666; border-bottom:1px solid #eee }
+      #portal header span { font-size:.53em }
+      #portal .scan { position:absolute; right:.53em; width:.66em }
+      #portal svg { display:block; width:100% }
+      #portal h2 { margin:.64em .84em 0; font-size:.485em; line-height:1.3; font-weight:600 }
+      .queries,.foreign { display:flex; flex-wrap:wrap }
+      .queries { padding:.64em .275em 0 }
+      #portal .queries > * { width:25%; margin-bottom:.58em }
+      #portal .queries svg { width:1.51em; height:1.51em; border-radius:.28em; background:#edf8fc }
+      #portal .queries > :nth-child(-n+2) svg { background:#eafcf8 }
+      #portal .queries span, #portal .foreign span { font-size:.405em; line-height:1.3; margin-top:.1em; white-space:nowrap }
+      #portal .exam-banner { margin:-.2em auto 0; width:9.2em; background:linear-gradient(105deg,#effaff,#e5f3ff); border-radius:.1em; overflow:hidden }
+      .foreign { margin:.15em .29em }
+      #portal .foreign button { width:31%; margin:.11em 1.166%; height:2.57em; background:#ecf8fc; border-radius:.25em; padding-top:.39em }
+      #portal .foreign button:nth-child(4) { background:#eafbf9 }
+      #portal .foreign button:nth-child(5) { background:#fcf8f2 }
+      #portal .foreign svg { width:1.52em; background:white; border-radius:.27em; margin-bottom:.1em }
+      #portal nav { position:fixed; bottom:0; left:0; right:0; max-width:690px; margin:auto; display:flex; background:white; border-top:1px solid #eee; color:#666; padding-bottom:env(safe-area-inset-bottom,0px) }
+      #portal nav > * { width:33.333%; height:1.53em; justify-content:center }
+      #portal nav a { color:#11b9c4 }
+      #portal nav svg { width:.62em; margin-bottom:.08em }
+      #portal nav span { font-size:.32em }
+      body.portal-start:after { bottom:16vw; bottom:calc(min(16vw,110px) + env(safe-area-inset-bottom,0px)) }
     </style>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div id="home"></div>
     <main class="device-shell" id="detail">
       <header class="app-header">
         <button class="icon-button back-button" type="button" aria-label="返回">
@@ -412,8 +444,55 @@
         </a>
       </div>
     </main>
+    <main class="device-shell" id="portal">
+      <svg width="0" height="0" aria-hidden="true"><defs>
+        <linearGradient id="mint"><stop stop-color="#c4fff4"/><stop offset=".34" stop-color="#36cbb3"/><stop offset="1" stop-color="#36cbb3"/></linearGradient>
+        <linearGradient id="aqua"><stop stop-color="#24c6ed"/><stop offset="1" stop-color="#6cdafa"/></linearGradient>
+        <linearGradient id="cap"><stop stop-color="#c7e7ff"/><stop offset="1" stop-color="#70bafa"/></linearGradient>
+      </defs></svg>
+      <header><span>学信网</span><button class="scan" aria-label="扫一扫"><svg aria-hidden="true" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M7 30V6h28m30 0h28v24M7 70v24h28m30 0h28V70M4 50h92"/></svg></button></header>
+      <h2>学籍学历学位</h2>
+      <div class="queries">
+          <a href="#home"><svg aria-hidden="true" viewBox="0 0 100 100"><rect x="19" y="18" width="62" height="64" rx="7" fill="url(#mint)"/><rect x="46" y="30" width="24" height="15" rx="2" fill="#88f5e5"/><g transform="translate(59 61)" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"><circle r="7"/><path d="M5 5l6 6"/></g></svg><span>学籍查询</span></a>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><rect x="19" y="18" width="62" height="64" rx="7" fill="url(#mint)"/><rect x="46" y="30" width="24" height="15" rx="2" fill="#88f5e5"/><g transform="translate(59 61)" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"><circle r="9" stroke-width="2"/><path fill="white" stroke="none" d="M0-6l2 4h4L3 1l1 5-4-3-4 3 1-5-3-3h4Z"/></g></svg><span>学籍验证</span></button>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><path fill="#c0efff" d="M43 26l32-6q7-1 7 6v39q0 6-6 7l-33 5Z"/><path fill="url(#aqua)" d="M19 32q0-7 7-6l24 4q5 1 5 7v40q0 6-7 5l-24-4q-5-1-5-7Z"/><g transform="translate(63 47)" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"><circle r="7"/><path d="M5 5l6 6"/></g></svg><span>学历查询</span></button>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><path fill="#c0efff" d="M43 26l32-6q7-1 7 6v39q0 6-6 7l-33 5Z"/><path fill="url(#aqua)" d="M19 32q0-7 7-6l24 4q5 1 5 7v40q0 6-7 5l-24-4q-5-1-5-7Z"/><g transform="translate(63 47)" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"><circle r="9" stroke-width="2"/><path fill="white" stroke="none" d="M0-6l2 4h4L3 1l1 5-4-3-4 3 1-5-3-3h4Z"/></g></svg><span>学历验证</span></button>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><path fill="#c0efff" d="M43 26l32-6q7-1 7 6v39q0 6-6 7l-33 5Z"/><path fill="url(#aqua)" d="M19 32q0-7 7-6l24 4q5 1 5 7v40q0 6-7 5l-24-4q-5-1-5-7Z"/><g transform="translate(63 47)" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M-8 0l6 6L10-6"/></g></svg><span>学历认证</span></button>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><path fill="#0189e7" d="M23 44l27 7 27-7v27q0 5-6 6l-21 5-21-5q-6-1-6-6Z"/><path fill="url(#cap)" d="M10 32l40-14 40 14v29h-4V34L50 47Z"/><g transform="translate(51 63)" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"><circle r="7"/><path d="M5 5l6 6"/></g></svg><span>学位查询</span></button>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><path fill="#0189e7" d="M23 44l27 7 27-7v27q0 5-6 6l-21 5-21-5q-6-1-6-6Z"/><path fill="url(#cap)" d="M10 32l40-14 40 14v29h-4V34L50 47Z"/><g transform="translate(51 63)" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"><circle r="9" stroke-width="2"/><path fill="white" stroke="none" d="M0-6l2 4h4L3 1l1 5-4-3-4 3 1-5-3-3h4Z"/></g></svg><span>学位验证</span></button>
+      </div>
+      <button class="exam-banner" aria-label="在线考试系统">
+        <svg aria-hidden="true" viewBox="0 0 635 130"><ellipse cx="560" cy="78" rx="220" ry="96" fill="#e2efff"/>
+          <text x="94" y="78" fill="#28343d" font-size="31" font-weight="600">在线考试系统</text>
+          <path d="M387 93l68-40 99 47-56 45Z" fill="#a1e4fb"/>
+          <path d="M381 88l70-40 95 50-65 38Z" fill="#fff"/>
+          <path d="M448-6l79 41v63l-79-38Z" fill="url(#aqua)" stroke="white" stroke-width="5"/>
+          <g transform="translate(465 0) rotate(13) skewY(12)">
+            <rect width="48" height="74" fill="white"/><path d="M5 15h38M5 22h38M5 29h38M5 36h19" stroke="#3595cf" stroke-width="2"/>
+          </g>
+          <path d="M440 88l40 20" stroke="#dee9ee" stroke-width="10"/><path d="M409 83l36 20" stroke="#078fbc" stroke-width="5"/>
+          <ellipse cx="558" cy="44" rx="15" ry="22" transform="rotate(-16 558 44)" fill="url(#mint)"/>
+          <path d="M548 43l6 6 11-12" stroke="white" fill="none" stroke-width="3"/></svg>
+      </button>
+      <h2>出国教育背景信息服务</h2>
+      <div class="foreign">
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#34c4eb"/><path fill="white" d="M31 37h12l7 3 7-3h12v26H57l-7 3-7-3H31Z"/><path stroke="#34bee6" stroke-width="3" d="M36 46h9m10 0h9M36 52h9m10 0h9"/></svg><span>中等教育学历</span></button>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#038ae7"/><path fill="white" d="M35 32h29v35H35Z"/><path d="M39 38h20M39 42h10M39 64l23-7" stroke="#55b1ce" stroke-width="2"/><text x="36" y="58" font-style="italic" font-size="16" fill="#2199bd">100</text></svg><span>高等教育成绩单</span></button>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#36c4eb"/><path fill="white" d="M35 32h29v35H35Z"/><path d="M39 38h20M39 42h10M39 64l23-7" stroke="#55b1ce" stroke-width="2"/><text x="36" y="58" font-style="italic" font-size="16" fill="#2199bd">100</text></svg><span>高考成绩单</span></button>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#41cbb3"/><path fill="white" d="M35 32h29v35H35Z"/><path d="M39 38h20M39 42h10M39 64l23-7" stroke="#55b1ce" stroke-width="2"/><text x="36" y="58" font-style="italic" font-size="16" fill="#2199bd">100</text></svg><span>中学成绩单</span></button>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#f5af45"/><path fill="white" d="M35 32h29v35H35Z"/><path d="M39 38h20M39 42h10M39 64l23-7" stroke="#55b1ce" stroke-width="2"/><text x="36" y="58" font-style="italic" font-size="16" fill="#2199bd">100</text></svg><span>会考成绩单</span></button>
+      </div>
+      <nav aria-label="主导航">
+          <a href="#portal"><svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none"><path fill="currentColor" d="M11 45L50 9l39 36v44H62V61H38v28H11Z"/></g></svg><span>首页</span></a>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none"><path d="M20 10h60v80H20ZM31 59h38M31 74h38M42 45V25l16 20V25"/></g></svg><span>新闻</span></button>
+          <button><svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none"><circle cx="50" cy="30" r="20"/><path d="M10 88V72q40-20 80 0v16Z"/></g></svg><span>我的</span></button>
+      </nav>
+    </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
+      document.getElementById('portal').onclick = function(event) {
+        if (event.target.closest('button')) showToast('网络错误！');
+      };
       document.getElementById('overview').onclick = function(event) {
         var item = event.target.closest('button,a');
         if (!item || item.hash === '#detail' || item.hash === '#home') return;
@@ -424,17 +503,25 @@
         if (item.classList.contains('arrow') && location.hash === '#overview') {
           if (history.state && history.state.fromHome) history.back();
           else location.replace('#home');
-        } else if (item.classList.contains('arrow') && history.length > 1) history.back();
+        } else if (item.classList.contains('arrow')) {
+          if (history.state && history.state.fromPortal) history.back();
+          else location.replace('#portal');
+        }
         else showToast('网络错误！');
       };
       function updateTitle(event) {
         if (event && event.oldURL && !/#(detail|overview)$/.test(event.oldURL) && location.hash === '#overview') {
           history.replaceState({fromHome:true}, '', location.href);
         }
+        if (event && event.oldURL && !/#(home|detail|overview)$/.test(event.oldURL) && location.hash === '#home') {
+          history.replaceState({fromPortal:true}, '', location.href);
+        }
+        var home = location.hash === '#home';
         var list = location.hash === '#overview';
         var detail = location.hash === '#detail';
-        document.title = detail ? '高等学籍' : list ? '高等教育信息' : '学信档案';
-        document.body.classList.toggle('archive-start', !list && !detail);
+        document.title = detail ? '高等学籍' : list ? '高等教育信息' : home ? '学信档案' : '学信网';
+        document.body.classList.toggle('archive-start', home);
+        document.body.classList.toggle('portal-start', !home && !list && !detail);
         if (!list && !detail) window.scrollTo(0, 0);
       }
       window.addEventListener('popstate', updateTitle);
