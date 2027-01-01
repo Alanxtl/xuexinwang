@@ -4,11 +4,60 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#252525" />
-    <title>高等学籍</title>
+    <title>高等教育信息</title>
+    <style>
+      #overview { max-width:690px }
+      #detail { display:none }
+      #detail:target { display:block }
+      #detail:target + #overview { display:none }
+      #overview { font-size:10vw; color:#333; -webkit-text-size-adjust:100% }
+      @media(min-width:690px){ #overview { font-size:69px } }
+      body:after {
+        content:"非官方演示 · 仅供参考"; position:fixed; bottom:6px; left:50%;
+        transform:translateX(-50%); background:rgba(255,255,255,.9);
+        color:#666; font:12px/22px sans-serif; padding:0 10px; border-radius:12px;
+        pointer-events:none; z-index:9999; white-space:nowrap
+      }
+      #overview button { cursor:pointer; border:0; padding:0; color:inherit; background:none }
+      .phone,.mini,.education,.group,.entry div { display:flex; align-items:center; justify-content:space-between }
+      .phone { height:1.145em; padding:0 .7em; color:black }
+      .phone b { font:700 .38em Arial }
+      .phone i { display:inline-block; width:.92em; height:.92em; border-radius:30%; vertical-align:middle;
+        background:radial-gradient(circle at 74% 28%,white 8%,transparent 10%),linear-gradient(35deg,#eee 45%,#a592ff 46%,#868af8) }
+      .phone svg { width:1.92em }
+      .mini { height:1.33em; padding:0 .23em 0 .42em }
+      .mini span { font-size:.49em; margin-right:auto; margin-left:.8em }
+      #overview .arrow { width:.33em; height:.33em; transform:rotate(45deg); border:solid currentColor; border-width:0 0 .045em .045em }
+      .mini svg { width:3.2em }
+      .education { height:1.16em; background:#27b78a; color:white; justify-content:center; position:relative }
+      .education span { font-size:.435em }
+      .education button { position:absolute; left:.57em; font-size:.7em }
+      .records { padding:0 .425em 1.6em }
+      .group { height:1.39em; padding-top:.27em }
+      .group strong { font-size:.425em; font-weight:400 }
+      .group small { font-size:.32em; color:#999 }
+      #overview small button { color:#3bb398 }
+      #overview .entry {
+        display:block; width:100%; height:2.25em; padding:.49em .43em 0;
+        color:white; text-decoration:none; text-align:left; border-radius:.16em;
+        background:linear-gradient(100deg,#20ad82,#40cb95); box-shadow:0 .1em .2em #29c48650
+      }
+      .entry + .entry { margin-top:.26em }
+      .entry div { height:.61em }
+      .entry span { font-size:.48em }
+      .entry em { font:normal .32em/1.65 sans-serif; padding:0 .66em; border-radius:1em; background:#00875ba6 }
+      .entry small { display:block; margin-top:.7em; font-size:.35em; line-height:1.35 }
+      #overview .diploma { background:linear-gradient(100deg,#3986f2,#5bacf6); box-shadow:0 .1em .2em #3986f245 }
+      .diploma em { background:#2878c6 }
+      #overview .degree { background:linear-gradient(100deg,#344ed9,#597fe7); box-shadow:0 .1em .2em #344ed940 }
+      .degree em { background:#405dd4 }
+      #overview .exam { background:linear-gradient(100deg,#32afc2,#60cad9); box-shadow:0 .1em .2em #32afc23d }
+      .entry:active { filter:brightness(.94) }
+    </style>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="device-shell">
+    <main class="device-shell" id="detail">
       <header class="app-header">
         <button class="icon-button back-button" type="button" aria-label="返回">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -259,6 +308,64 @@
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
+    <main class="device-shell" id="overview">
+      <div class="phone" aria-hidden="true"><b>9:47 <i></i></b>
+        <svg viewBox="0 0 132 30"><text y="12" font-size="14" font-weight="bold">5G</text>
+          <path d="M10 26v-5m8 5V16m8 10V11m8 15V6" stroke="black" stroke-width="5"/>
+          <path d="M49 11q14-12 28 0m-24 5q10-8 20 0m-16 5q6-5 12 0m-8 4h4" fill="none" stroke="black" stroke-width="5"/>
+          <rect x="89" y="5" width="39" height="21" rx="8"/><path d="M129 12h2v7h-2"/>
+          <text x="99" y="22" fill="white" font-size="17" font-weight="bold">99</text></svg>
+      </div>
+      <div class="mini"><button class="arrow" aria-label="返回"></button><span>学信档案</span>
+        <svg aria-hidden="true" viewBox="0 0 220 60" fill="none" stroke="#333" stroke-width="3">
+          <circle cx="28" cy="30" r="28" stroke="#fafafa"/><path d="M28 15l5 10 10 1-8 8 2 10-9-5-10 5 2-10-7-8 10-1Z" stroke-linejoin="round"/>
+          <rect x="68" y="2" width="150" height="56" rx="28" stroke="#fafafa"/>
+          <path d="M144 15v30" stroke="#ddd" stroke-width="1"/><path d="M96 30h30" stroke-dasharray="1 14" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="183" cy="30" r="15"/><path d="M177 24l12 12m0-12-12 12"/>
+        </svg>
+      </div>
+      <div class="education"><button class="arrow" aria-label="返回"></button><span>高等教育信息</span></div>
+      <div class="records">
+        <div class="group"><strong>学籍信息 (2)</strong><small>还有学籍没有显示出来？ <button>尝试绑定</button></small></div>
+        <a class="entry" href="#overview">
+          <div><span>北京理工大学</span><em>硕士研究生</em></div>
+          <small>计算机科学与技术　│　全日制</small>
+        </a>
+        <a class="entry" href="#detail">
+          <div><span>北京理工大学</span><em>本科</em></div>
+          <small>软件工程　│　普通全日制</small>
+        </a>
+        <div class="group"><strong>学历信息 (1)</strong><small>还有学历没有显示出来？ <button>尝试绑定</button></small></div>
+        <a class="entry diploma" href="#overview">
+          <div><span>北京理工大学</span><em>本科</em></div>
+          <small>软件工程　│　普通全日制</small>
+        </a>
+        <div class="group"><strong>学位信息 (1)</strong><small>还有学位没有显示出来？ <button>尝试绑定</button></small></div>
+        <a class="entry degree" href="#overview">
+          <div><span>北京理工大学</span><em>学士</em></div>
+          <small>工学学士学位</small>
+        </a>
+        <div class="group"><strong>考研信息 (1)</strong></div>
+        <a class="entry exam" href="#overview">
+          <div><span>北京理工大学</span></div>
+          <small>2025年</small>
+        </a>
+      </div>
+    </main>
+    <script>
+      document.getElementById('overview').onclick = function(event) {
+        var item = event.target.closest('button,a');
+        if (!item || item.hash === '#detail') return;
+        event.preventDefault();
+        if (item.classList.contains('arrow') && history.length > 1) history.back();
+        else alert(item.tagName === 'A' ? '暂无该项详情' : '演示页面，未连接学信网');
+      };
+      function updateTitle() {
+        document.title = location.hash === '#detail' ? '高等学籍' : '高等教育信息';
+      }
+      window.addEventListener('hashchange', updateTitle);
+      updateTitle();
+    </script>
     <script src="app.js"></script>
   </body>
 </html>
