@@ -42,3 +42,4 @@ jobs:
             git show "FETCH_HEAD:$file" > "$file"
             unzip -p ArchiveDemo.apk "assets/$file" | cmp - "$file"
           done
+# Package source: 0d0418d
