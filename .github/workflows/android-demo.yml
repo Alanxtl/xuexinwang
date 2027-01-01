@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['android-demo/**', '.github/workflows/android-demo.yml']
+    paths: ['.github/workflows/android-demo.yml']
 permissions:
   contents: write
 jobs:
@@ -11,11 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
+      - name: Withdraw superseded demo build if still published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view demo-1.0.2 --json isDraft --jq .isDraft | grep -qx false; then
+            gh release edit demo-1.0.2 --draft
+          fi
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Build and verify offline APK
-        if: hashFiles('android-demo/build.sh') != ''
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[package-demo]')
         run: bash android-demo/build.sh
       - name: Publish verified package
         if: hashFiles('out/verified.txt') != ''
