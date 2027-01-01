@@ -2,6 +2,7 @@ const STORAGE_KEY = "higher-education-record-demo";
 
 const defaultState = {
   name: "李雪涛",
+  phone: "",
   gender: "男",
   birthDate: "2006-01-27",
   ethnicity: "汉族",
@@ -111,6 +112,12 @@ function formatDate(value) {
 
 function displayValue(key, element) {
   const value = state[key] || "";
+  if (key === "phone") {
+    const digits = String(value).replace(/[\s-]/g, "").replace(/^\+86/, "");
+    return /^\d{11}$/.test(digits)
+      ? digits.slice(0, 3) + "******" + digits.slice(-2)
+      : "手机号未设置";
+  }
   if (element.dataset.displayDate === "true") {
     return formatDate(value);
   }
