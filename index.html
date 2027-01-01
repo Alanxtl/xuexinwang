@@ -42,9 +42,10 @@
         color:white; text-decoration:none; text-align:left; border-radius:.16em;
         background:linear-gradient(100deg,#20ad82,#40cb95); box-shadow:0 .1em .2em #29c48650
       }
-      .entry + .entry { margin-top:.26em }
       .entry div { height:.61em }
-      .entry span { font-size:.48em }
+      .entry div span { font-size:.48em; min-width:0 }
+      .entry div span, .entry small { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+      .entry em { flex-shrink:0; margin-left:.4em }
       .entry em { font:normal .32em/1.65 sans-serif; padding:0 .66em; border-radius:1em; background:#00875ba6 }
       .entry small { display:block; margin-top:.7em; font-size:.35em; line-height:1.35 }
       #overview .diploma { background:linear-gradient(100deg,#3986f2,#5bacf6); box-shadow:0 .1em .2em #3986f245 }
@@ -326,19 +327,15 @@
       </div>
       <div class="education"><button class="arrow" aria-label="返回"></button><span>高等教育信息</span></div>
       <div class="records">
-        <div class="group"><strong>学籍信息 (2)</strong><small>还有学籍没有显示出来？ <button>尝试绑定</button></small></div>
-        <a class="entry" href="#overview">
-          <div><span>北京理工大学</span><em>硕士研究生</em></div>
-          <small>计算机科学与技术　│　全日制</small>
-        </a>
+        <div class="group"><strong>学籍信息 (1)</strong><small>还有学籍没有显示出来？ <button>尝试绑定</button></small></div>
         <a class="entry" href="#detail">
-          <div><span>北京理工大学</span><em>本科</em></div>
-          <small>软件工程　│　普通全日制</small>
+          <div><span data-display="school"></span><em data-display="degree"></em></div>
+          <small><span data-display="major"></span>　│　<span data-display="studyMode"></span></small>
         </a>
         <div class="group"><strong>学历信息 (1)</strong><small>还有学历没有显示出来？ <button>尝试绑定</button></small></div>
         <a class="entry diploma" href="#overview">
-          <div><span>北京理工大学</span><em>本科</em></div>
-          <small>软件工程　│　普通全日制</small>
+          <div><span data-display="school"></span><em data-display="degree"></em></div>
+          <small><span data-display="major"></span>　│　<span data-display="studyMode"></span></small>
         </a>
         <div class="group"><strong>学位信息 (1)</strong><small>还有学位没有显示出来？ <button>尝试绑定</button></small></div>
         <a class="entry degree" href="#overview">
