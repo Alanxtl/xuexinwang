@@ -10,7 +10,7 @@
 }
 
 body {
-  min-width: 320px;
+  -webkit-text-size-adjust: 100%;
   margin: 0;
   background: #252525;
 }
@@ -28,7 +28,7 @@ button {
 .device-shell {
   position: relative;
   width: 100%;
-  max-width: 430px;
+  max-width: 690px;
   min-height: 100vh;
   margin: 0 auto;
   overflow: hidden;
@@ -38,7 +38,7 @@ button {
 
 .app-header {
   display: grid;
-  height: 80px;
+  min-height: 64px;
   grid-template-columns: 52px 1fr 52px;
   align-items: center;
   padding: 0 12px;
@@ -569,4 +569,103 @@ button {
   .detail-row dd {
     font-size: 16px;
   }
+}
+
+
+/* Keep type readable when the page grows beyond phone width. */
+@media (min-width: 440px) {
+  #portal, #overview { font-size: 44px; }
+  #overview .promo, #portal .exam-banner { width: calc(100% - .85em); }
+  #portal .exam-banner svg { max-height: 90px; }
+}
+.device-shell, .portal-content, #mine:target { min-height: 100dvh; }
+.portal-content, #mine:target { padding-bottom: calc(2.15em + env(safe-area-inset-bottom, 0px)); }
+#overview .archive-home { padding-bottom: calc(2em + env(safe-area-inset-bottom, 0px)); }
+#overview .archive-tabs > *, #portal nav > * { min-height: 48px; }
+#overview .entry { height: auto; min-height: 2.25em; padding-bottom: .42em; }
+.entry div { height: auto; }
+.entry div span, .entry small, #toast {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.edit-link, .close-editor, .form-control { min-height: 44px; font-size: 16px; }
+.edit-link, .close-editor { min-width: 44px; }
+.identity-block h2, .identity-meta, .school-line, .major-line {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.identity-meta { flex-wrap: wrap; gap: 4px 10px; font-size: 16px; }
+.identity-meta span, .school-line span, .major-line span { min-width: 0; }
+.degree-badge { max-width: 45%; text-align: center; }
+.major-line span:last-child { flex: 0 0 auto; max-width: 45%; }
+.school-line { margin-top: 28px; }
+.major-line { margin-top: 12px; }
+.detail-row dd { word-wrap: break-word; }
+.banner-art { flex: none; }
+.banner-copy { min-width: 0; }
+.banner-title { flex-wrap: wrap; }
+@media (max-width: 419px) {
+  .identity-meta { font-size: 14px; gap: 4px 6px; }
+  .identity-block { margin-left: 10px; }
+  .photo-pair { gap: 7px; }
+  .photo-slot, .photo-frame { width: 17vw; }
+  .photo-frame { height: 22.4vw; }
+  .photo-caption { font-size: 3.8vw; }
+  .banner-title { font-size: 21px; }
+  .recommend-banner { padding: 12px; min-height: 74px; }
+  .details-list { margin-left: 0; margin-right: 0; }
+  .detail-row { grid-template-columns: 74px minmax(0, 1fr); column-gap: 12px; }
+  .detail-row dt, .detail-row dd { font-size: 16px; }
+}
+@media (max-width: 359px) {
+  .banner-art { display: none; }
+  .identity-block { margin-top: 0; }
+  .identity-block h2 { font-size: 21px; margin-bottom: 6px; }
+  .identity-meta { flex-direction: column; }
+  .school-line { font-size: 22px; }
+  .editor-form { grid-template-columns: minmax(0, 1fr); }
+  .archive-actions { flex-wrap: wrap; }
+  .app-header h1 { font-size: 21px; }
+  .page-content, .record-card { padding: 14px 12px; }
+}
+@media (min-width: 560px) {
+  .page-content { padding: 24px 6% 48px; }
+  .detail-row { grid-template-columns: 7em minmax(0, 1fr); column-gap: 24px; }
+  .identity-block { margin-left: 28px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #portal, #overview { font-size: 36px; }
+  .app-header { min-height: 48px; }
+  .page-content { padding-top: 12px; }
+}
+
+.page-loader:not([hidden]) {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 690px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,.88);
+}
+.page-loader::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  border: 3px solid #cdeee4;
+  border-top-color: #15ad80;
+  border-radius: 50%;
+  animation: page-spin .65s linear infinite;
+}
+@keyframes page-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .page-loader::before { animation: none; }
 }
