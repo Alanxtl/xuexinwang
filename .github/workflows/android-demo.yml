@@ -1,0 +1,28 @@
+name: Android offline demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android-demo/**', '.github/workflows/android-demo.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify offline APK
+        if: hashFiles('android-demo/build.sh') != ''
+        run: bash android-demo/build.sh
+      - name: Publish verified package
+        if: hashFiles('out/verified.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="demo-1.0.$GITHUB_RUN_NUMBER"
+          gh release create "$tag" out/ArchiveDemo.apk out/SHA256SUMS --target "$GITHUB_SHA" --title "学籍档案（演示版） $tag" --notes "非官方离线界面演示，数据为模拟内容，不具备认证或证明效力。Android 8.0+。每次构建使用独立测试签名，更新前需卸载旧版，卸载将清除本地数据。"
+          gh release view "$tag" --json assets,url
