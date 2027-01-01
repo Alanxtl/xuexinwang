@@ -11,14 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - name: Withdraw superseded demo build if still published
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          if gh release view demo-1.0.2 --json isDraft --jq .isDraft | grep -qx false; then
-            gh release edit demo-1.0.2 --draft
-          fi
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -31,6 +23,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name=="demo-1.0.2") | {draft,tag_name}'
           tag="demo-1.0.$GITHUB_RUN_NUMBER"
-          gh release create "$tag" out/ArchiveDemo.apk out/SHA256SUMS --target "$GITHUB_SHA" --title "学籍档案（演示版） $tag" --notes "非官方离线界面演示，数据为模拟内容，不具备认证或证明效力。Android 8.0+。每次构建使用独立测试签名，更新前需卸载旧版，卸载将清除本地数据。"
-          gh release view "$tag" --json assets,url
+          gh release create "$tag" out/ArchiveDemo.apk out/SHA256SUMS --target "$GITHUB_SHA" --title "学籍档案（演示版） $tag" --notes "非官方离线界面演示，包含仓库原有示例资料，不代表真实认证结果，不具备认证或证明效力。Android 8.0+。每次构建使用独立测试签名，更新前需卸载旧版，卸载将清除本地数据。"
+          gh release view "$tag" --json assets,url,isDraft
+          cat SHA256SUMS
