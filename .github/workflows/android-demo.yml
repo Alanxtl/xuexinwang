@@ -43,3 +43,4 @@ jobs:
             unzip -p ArchiveDemo.apk "assets/$file" | cmp - "$file"
           done
 # Package source: 7630965
+# Package revision 9edb84f5ab94
