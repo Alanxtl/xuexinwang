@@ -287,10 +287,10 @@ document.getElementById("reportButton").addEventListener("click", () => {
 });
 
 document.querySelector(".back-button").addEventListener("click", () => {
-  if (window.history.length > 1) {
+  if (window.history.state && window.history.state.parentPage === "#overview") {
     window.history.back();
   } else {
-    showToast("已是当前页面");
+    location.replace("#overview");
   }
 });
 
