@@ -567,6 +567,13 @@
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
+      function returnToParent(parentHash) {
+        if (history.state && history.state.parentPage === parentHash) {
+          history.back();
+        } else {
+          location.replace(parentHash);
+        }
+      }
       document.getElementById('portal').onclick = function(event) {
         if (event.target.closest('button')) location.hash = '#home';
       };
@@ -577,21 +584,19 @@
           return;
         }
         event.preventDefault();
-        if (item.classList.contains('arrow') && location.hash === '#overview') {
-          if (history.state && history.state.fromHome) history.back();
-          else location.replace('#home');
-        } else if (item.classList.contains('arrow')) {
-          if (history.state && history.state.fromPortal) history.back();
-          else location.replace('#portal');
+        if (item.classList.contains('arrow')) {
+          returnToParent(location.hash === '#overview' ? '#home' : '#portal');
+        } else {
+          location.hash = location.hash === '#overview' ? '#detail' : '#overview';
         }
-        else location.hash = location.hash === '#overview' ? '#detail' : '#overview';
       };
       function updateTitle(event) {
-        if (event && event.oldURL && !/#(detail|overview)$/.test(event.oldURL) && location.hash === '#overview') {
-          history.replaceState({fromHome:true}, '', location.href);
-        }
-        if (event && event.oldURL && !/#(home|detail|overview)$/.test(event.oldURL) && location.hash === '#home') {
-          history.replaceState({fromPortal:true}, '', location.href);
+        if (event && event.oldURL) {
+          var previous = event.oldURL.split('#')[1] || 'portal';
+          var parents = { '#home': 'portal', '#overview': 'home', '#detail': 'overview' };
+          if (parents[location.hash] === previous) {
+            history.replaceState({ parentPage: '#' + previous }, '', location.href);
+          }
         }
         var home = location.hash === '#home';
         var list = location.hash === '#overview';
@@ -729,6 +734,6 @@
           </div>
           <button class="reset-button" id="resetButton" type="button">重置为默认资料</button>
         </section>
-    <script src="app.js?v=news1"></script>
+    <script src="app.js?v=parent2"></script>
   </body>
 </html>
