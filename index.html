@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#252525" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="学籍档案">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="manifest" href="./manifest.webmanifest">
     <title>学信网</title>
     <style>
       #overview { max-width:690px }
@@ -145,10 +150,34 @@
       #news:target ~ nav a[href="#news"] rect { fill:currentColor }
       #news:target ~ nav a[href="#news"] path { stroke:white }
       #portal #news:target ~ nav span { font-size:.37em }
+      #ios-launch {
+        position:fixed; top:0; right:0; bottom:0; left:0; z-index:10000;
+        display:flex; flex-direction:column; justify-content:center; align-items:center;
+        background:#fafafa; color:#153554; font-size:25px; pointer-events:none;
+        animation:launch-fade 1.2s both;
+      }
+      #ios-launch[hidden] { display:none }
+      #ios-launch img { margin-bottom:8px }
+      @keyframes launch-fade {
+        0%,80% { opacity:1 }
+        100% { opacity:0; visibility:hidden }
+      }
     </style>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div id="ios-launch" hidden aria-hidden="true">
+      <img src="./apple-touch-icon.png" alt="" width="128" height="128">
+      学籍档案
+    </div>
+    <script>
+      (function (launch) {
+        if (navigator.standalone !== true ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        launch.hidden = false;
+        setTimeout(function () { launch.hidden = true; }, 1200);
+      })(document.getElementById('ios-launch'));
+    </script>
     <div id="home"></div>
     <main class="device-shell" id="detail">
       <header class="app-header">
