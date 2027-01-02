@@ -162,6 +162,25 @@
         0%,80% { opacity:1 }
         100% { opacity:0; visibility:hidden }
       }
+      body.guide-open { background:#f3f7f8 }
+      body.guide-open > main.device-shell, body.guide-open::after { display:none !important }
+      #usage-guide { max-width:540px; margin:auto; padding:24px 16px 40px; color:#20343a; font-size:16px; line-height:1.55 }
+      #usage-guide header { display:flex; align-items:center; justify-content:space-between; margin:0 0 18px 4px }
+      #usage-guide h1 { font-size:24px; margin:0 }
+      #usage-guide header button { border:0; background:none; color:#496166; font-size:28px; width:44px; height:44px; cursor:pointer }
+      .guide-card { display:block; width:100%; background:white; border:1px solid #dce7e9; border-radius:16px;
+        padding:18px; margin:0 0 14px; text-align:left; color:inherit; text-decoration:none; box-shadow:0 4px 14px #19383d06 }
+      button.guide-card, a.guide-card { cursor:pointer }
+      .guide-card strong, .guide-card h2 { display:block; font-size:18px; margin:0; font-weight:600 }
+      .guide-card small { display:block; margin-top:4px; font-size:14px; color:#546970 }
+      #guide-enter { background:#087d70; border-color:#087d70; color:white }
+      #guide-enter small { color:#e3fff9 }
+      .guide-card b { float:right; font-size:24px; line-height:2; font-weight:400 }
+      .guide-card h3 { font-size:15px; margin:14px 0 8px; color:#087365 }
+      .guide-card ol { padding-left:1.45em; margin:0; font-size:15px }
+      .guide-card li { padding-left:3px; margin-top:8px }
+      .guide-card li::marker { color:#087365; font-weight:600 }
+      .guide-card a { color:#087365; word-break:break-all }
     </style>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -177,6 +196,52 @@
         launch.hidden = false;
         setTimeout(function () { launch.hidden = true; }, 1200);
       })(document.getElementById('ios-launch'));
+    </script>
+    <section id="usage-guide" aria-labelledby="guide-title" hidden>
+      <header>
+        <h1 id="guide-title">使用教程</h1>
+        <button type="button" id="guide-close" aria-label="关闭教程，进入网页版">×</button>
+      </header>
+      <button type="button" class="guide-card" id="guide-enter">
+        <b aria-hidden="true">→</b>
+        <strong>直接使用网页版</strong>
+        <small>无需安装，立即进入</small>
+      </button>
+      <a class="guide-card" href="https://github.com/Alanxtl/xuexinwang/releases/latest">
+        <b aria-hidden="true">↗</b>
+        <strong>安卓下载 App</strong>
+        <small>在下载页的 Assets 中选择 ArchiveDemo.apk</small>
+      </a>
+      <section class="guide-card">
+        <h2>苹果下载 App</h2>
+        <h3>iPhone 安装方法</h3>
+        <ol>
+          <li>使用 Safari 打开 <a href="https://alanxtl.github.io/xuexinwang/">https://alanxtl.github.io/xuexinwang/</a></li>
+          <li>点击分享按钮。</li>
+          <li>选择「添加到主屏幕」。</li>
+          <li>如果有「作为网页 App 打开」选项，将其开启。</li>
+          <li>点击「添加」。</li>
+        </ol>
+      </section>
+    </section>
+    <script>
+      (function () {
+        if (!/^https?:$/.test(location.protocol) || navigator.standalone ||
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) return;
+        var guide = document.getElementById('usage-guide');
+        function enterWeb() {
+          guide.hidden = true;
+          document.body.classList.remove('guide-open');
+          window.scrollTo(0, 0);
+        }
+        document.getElementById('guide-close').onclick = enterWeb;
+        document.getElementById('guide-enter').onclick = enterWeb;
+        document.addEventListener('keydown', function (event) {
+          if (!guide.hidden && event.key === 'Escape') enterWeb();
+        });
+        document.body.classList.add('guide-open');
+        guide.hidden = false;
+      })();
     </script>
     <div id="home"></div>
     <main class="device-shell" id="detail">
