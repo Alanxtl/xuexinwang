@@ -186,10 +186,11 @@
       .guide-card li::marker { color:#087365; font-weight:600 }
       .guide-card a { color:#087365; word-break:break-all }
       #toggleEditor {
-        position:fixed; z-index:90; top:3px; top:calc(3px + env(safe-area-inset-top, 0px));
-        right:8px; right:max(8px, calc(50% - 337px));
+        position:fixed; z-index:90; top:0; top:env(safe-area-inset-top, 0px);
+        right:0; right:max(env(safe-area-inset-right, 0px), calc(50% - 345px));
+        display:flex; align-items:flex-start; justify-content:flex-end; padding:5px 5px 0 0; line-height:14px; box-sizing:border-box;
         min-width:52px; min-height:40px; border-radius:10px;
-        background:transparent; color:#737b80; font-size:13px; font-weight:400; box-shadow:none;
+        background:transparent; color:#737b80; font-size:11px; font-weight:400; box-shadow:none;
       }
       #editorPanel {
         position:fixed; z-index:89; left:0; right:0; bottom:0;
