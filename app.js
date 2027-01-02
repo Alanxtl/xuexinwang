@@ -283,7 +283,7 @@ document.getElementById("resetButton").addEventListener("click", () => {
 });
 
 document.getElementById("reportButton").addEventListener("click", () => {
-  showToast("网络错误！");
+  location.hash = "#news";
 });
 
 document.querySelector(".back-button").addEventListener("click", () => {
@@ -310,7 +310,7 @@ renderArchives();
   document.body.appendChild(loader);
   var timer;
   function page() {
-    return /^#(mine|home|overview|detail)$/.test(location.hash) ? location.hash : '#portal';
+    return /^#(mine|news|home|overview|detail)$/.test(location.hash) ? location.hash : '#portal';
   }
   var current = page();
   window.addEventListener('hashchange', function () {
