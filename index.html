@@ -132,6 +132,19 @@
       #portal nav svg { width:.62em; margin-bottom:.08em }
       #portal nav span { font-size:.32em }
       body.portal-start:after { bottom:16vw; bottom:calc(min(16vw,110px) + env(safe-area-inset-bottom,0px)) }
+      #news, #news:target ~ .portal-content { display:none }
+      #news:target { display:block; background:white; min-height:100vh; min-height:100dvh;
+        padding-bottom:72px; padding-bottom:calc(72px + env(safe-area-inset-bottom,0px)) }
+      #news ul { list-style:none; padding:0 .12em; margin:0 }
+      #news li { padding:.375em .33em; border-bottom:1px solid #eee; color:#333 }
+      #news li span { display:block; font-size:.49em; line-height:1.35 }
+      #news time { display:block; margin-top:.48em; color:#999; font-size:.42em; line-height:1.2 }
+      #portal #news:target ~ nav a:first-child { color:#666 }
+      #news:target ~ nav a:first-child path { fill:none }
+      #portal #news:target ~ nav a[href="#news"] { color:#11b9c4 }
+      #news:target ~ nav a[href="#news"] rect { fill:currentColor }
+      #news:target ~ nav a[href="#news"] path { stroke:white }
+      #portal #news:target ~ nav span { font-size:.37em }
     </style>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -468,6 +481,18 @@
       </div>
     </main>
     <main class="device-shell" id="portal">
+      <section id="news" aria-label="新闻">
+        <header><span>新闻</span><i class="scan" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M7 30V6h28m30 0h28v24M7 70v24h28m30 0h28V70M4 50h92"/></svg></i></header>
+        <ul>
+          <li><span>上海：2027年普通高校招生艺术类专业统考合格线确定</span><time datetime="2026-12-28">2026-12-28</time></li>
+          <li><span>黑龙江：2027年普通高校招生艺术类专业省级统考合格分数线发布公告</span><time datetime="2026-12-28">2026-12-28</time></li>
+          <li><span>1月高考热点：关注艺术类省统考成绩、艺术类校考简章、高中学业水平考试</span><time datetime="2026-12-28">2026-12-28</time></li>
+          <li><span>上海：12月28日14:00！2027年高招艺术类专业统考成绩可查</span><time datetime="2026-12-24">2026-12-24</time></li>
+          <li><span>2027年全国硕士研究生招生考试各项工作准备就绪</span><time datetime="2026-12-18">2026-12-18</time></li>
+          <li><span>教育部公布2027年全国硕士研究生招生考试违法违规行为举报电话</span><time datetime="2026-12-17">2026-12-17</time></li>
+          <li><span>云南省2027年普通高校招生艺术类专业…</span></li>
+        </ul>
+      </section>
       <section id="mine" aria-label="我的">
         <header><span>我的</span></header>
         <div class="account-info">
@@ -523,14 +548,14 @@
       </div>
       <nav aria-label="主导航">
           <a href="#portal"><svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none"><path fill="currentColor" d="M11 45L50 9l39 36v44H62V61H38v28H11Z"/></g></svg><span>首页</span></a>
-          <button><svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none"><path d="M20 10h60v80H20ZM31 59h38M31 74h38M42 45V25l16 20V25"/></g></svg><span>新闻</span></button>
+          <a href="#news"><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><rect x="16" y="8" width="68" height="84" rx="4"/><path d="M31 59h38M31 74h38M42 45V25l16 20V25"/></svg><span>新闻</span></a>
           <a href="#mine"><svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linejoin="round" fill="none"><circle cx="50" cy="30" r="20"/><path d="M10 88V72q40-20 80 0v16Z"/></g></svg><span>我的</span></a>
       </nav>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
       document.getElementById('portal').onclick = function(event) {
-        if (event.target.closest('button')) showToast('网络错误！');
+        if (event.target.closest('button')) location.hash = '#news';
       };
       document.getElementById('overview').onclick = function(event) {
         var item = event.target.closest('button,a');
@@ -546,7 +571,7 @@
           if (history.state && history.state.fromPortal) history.back();
           else location.replace('#portal');
         }
-        else showToast('网络错误！');
+        else location.hash = '#news';
       };
       function updateTitle(event) {
         if (event && event.oldURL && !/#(detail|overview)$/.test(event.oldURL) && location.hash === '#overview') {
@@ -558,7 +583,7 @@
         var home = location.hash === '#home';
         var list = location.hash === '#overview';
         var detail = location.hash === '#detail';
-        document.title = detail ? '高等学籍' : list ? '高等教育信息' : home ? '学信档案' : location.hash === '#mine' ? '我的' : '学信网';
+        document.title = location.hash === '#news' ? '新闻' : detail ? '高等学籍' : list ? '高等教育信息' : home ? '学信档案' : location.hash === '#mine' ? '我的' : '学信网';
         document.body.classList.toggle('archive-start', home);
         document.body.classList.toggle('portal-start', !home && !list && !detail);
         if (!list && !detail) window.scrollTo(0, 0);
@@ -567,6 +592,6 @@
       window.addEventListener('hashchange', updateTitle);
       updateTitle();
     </script>
-    <script src="app.js?v=profile1"></script>
+    <script src="app.js?v=news1"></script>
   </body>
 </html>
