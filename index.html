@@ -568,7 +568,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
       document.getElementById('portal').onclick = function(event) {
-        if (event.target.closest('button')) location.hash = '#news';
+        if (event.target.closest('button')) location.hash = '#home';
       };
       document.getElementById('overview').onclick = function(event) {
         var item = event.target.closest('button,a');
@@ -584,7 +584,7 @@
           if (history.state && history.state.fromPortal) history.back();
           else location.replace('#portal');
         }
-        else location.hash = '#news';
+        else location.hash = location.hash === '#overview' ? '#detail' : '#overview';
       };
       function updateTitle(event) {
         if (event && event.oldURL && !/#(detail|overview)$/.test(event.oldURL) && location.hash === '#overview') {
