@@ -175,6 +175,10 @@
       .guide-card small { display:block; margin-top:4px; font-size:14px; color:#546970 }
       #guide-enter { background:#087d70; border-color:#087d70; color:white }
       #guide-enter small { color:#e3fff9 }
+      #guide-dismiss { display:block; min-height:44px; margin:-8px auto 10px; padding:0 18px;
+        background:none; border:0; color:#087365; font-size:15px; cursor:pointer }
+      .guide-card .apk-link { display:block; padding:11px 12px; margin-top:12px; text-align:center;
+        background:#e7f6f3; border-radius:10px; font-size:15px; font-weight:600; text-decoration:none; word-break:normal }
       .guide-card b { float:right; font-size:24px; line-height:2; font-weight:400 }
       .guide-card h3 { font-size:15px; margin:14px 0 8px; color:#087365 }
       .guide-card ol { padding-left:1.45em; margin:0; font-size:15px }
@@ -207,11 +211,14 @@
         <strong>直接使用网页版</strong>
         <small>无需安装，立即进入</small>
       </button>
-      <a class="guide-card" href="https://github.com/Alanxtl/xuexinwang/releases/latest">
-        <b aria-hidden="true">↗</b>
-        <strong>安卓下载 App</strong>
-        <small>在下载页的 Assets 中选择 ArchiveDemo.apk</small>
-      </a>
+      <button type="button" id="guide-dismiss">不再提示</button>
+      <section class="guide-card">
+        <h2>安卓下载 App</h2>
+        <small>访问 GitHub 可能需要梯子。打开下载页后，在 Assets 中选择 ArchiveDemo.apk。</small>
+        <a class="apk-link" href="https://github.com/Alanxtl/xuexinwang/releases/latest">前往 GitHub 下载页 ↗</a>
+        <small>不用梯子时，可以尝试下方的第三方加速链接。下载可能失败。</small>
+        <a class="apk-link" href="https://gh-proxy.com/https://github.com/Alanxtl/xuexinwang/releases/latest/download/ArchiveDemo.apk" rel="noreferrer">通过 gh-proxy.com 下载 APK ↓</a>
+      </section>
       <section class="guide-card">
         <h2>苹果下载 App</h2>
         <h3>iPhone 安装方法</h3>
@@ -228,12 +235,24 @@
       (function () {
         if (!/^https?:$/.test(location.protocol) || navigator.standalone ||
             (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) return;
+        var preference = 'xuexinwang.hideUsageGuide';
+        try {
+          if (window.localStorage.getItem(preference) === '1') return;
+        } catch (error) { /* Storage may be disabled. */ }
         var guide = document.getElementById('usage-guide');
         function enterWeb() {
           guide.hidden = true;
           document.body.classList.remove('guide-open');
           window.scrollTo(0, 0);
         }
+        document.getElementById('guide-dismiss').onclick = function () {
+          try {
+            window.localStorage.setItem(preference, '1');
+          } catch (error) {
+            window.alert('浏览器无法保存设置，本次将关闭教程。');
+          }
+          enterWeb();
+        };
         document.getElementById('guide-close').onclick = enterWeb;
         document.getElementById('guide-enter').onclick = enterWeb;
         document.addEventListener('keydown', function (event) {
